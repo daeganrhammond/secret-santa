@@ -1,0 +1,53 @@
+/* A quiet evergreen room for the signed-in gift exchange. */
+body.signed-in{background:#f6f3e9;background-image:radial-gradient(ellipse at 50% 36%,#fffdf4 0,transparent 65%)}
+.signed-in main{display:block;max-width:1120px;margin:3px auto 25px;padding:0 28px}
+.signed-in .intro,.signed-in #join-card,.signed-in .how{display:none}
+.signed-in .wish-card{background:transparent;border:0;box-shadow:none;padding:0;margin:0;overflow:visible}
+.signed-in .wish-card>.card-top,.signed-in .wish-card>#wish-title,.signed-in .wish-card>.card-description{display:none}
+.signed-in .wish-toolbar{border-bottom:1px solid #dfe2d4;margin:0 auto 30px;max-width:920px;padding:0 0 8px}
+.signed-in .wish-toolbar p{font-size:11px;letter-spacing:.15px}
+.signed-in .wish-toolbar .text-button{font-size:10px}
+#tree-home{text-align:center;position:relative;padding:9px 0 0}
+.tree-eyebrow{font-size:9px;letter-spacing:2.8px;font-weight:600;color:#8a866d}
+#tree-title{font:normal clamp(34px,4.3vw,53px)/1.2 Georgia,serif;letter-spacing:-1.8px;margin:15px 0 13px;color:#254b3a}
+#tree-title em{color:#95714a;font-weight:normal}
+.tree-intro{font-size:12px;color:#838777;margin:0;line-height:1.7}
+.tree-scene{position:relative;height:365px;max-width:640px;margin:-3px auto 0}
+.christmas-tree{position:relative;display:block;width:350px;max-width:85%;height:365px;object-fit:contain;margin:0 auto;z-index:1}
+.tree-floor{position:absolute;bottom:4px;left:50%;transform:translateX(-50%);width:440px;max-width:90%;height:36px;background:radial-gradient(ellipse,#d5d8bf66,transparent 70%);border-radius:50%}
+.tree-spark{position:absolute;color:#c2ad77;opacity:.6;font-family:Georgia,serif;user-select:none}
+.spark-left{left:17%;top:44%;font-size:27px;transform:rotate(-10deg)}
+.spark-right{right:20%;top:21%;font-size:15px}
+.present-instruction{margin:7px 0 31px;color:#7b806d;font-size:11px;letter-spacing:.5px}
+.tree-presents{display:grid;grid-template-columns:repeat(6,minmax(0,1fr));gap:19px;max-width:890px;margin:0 auto;align-items:end;position:relative}
+.tree-present{--wrap:#a95c50;--ribbon:#e1c991;--box-height:76px;background:transparent;border:0;padding:0 4px 8px;color:#294b37;min-width:0;display:flex;flex-direction:column;align-items:center;justify-content:end;min-height:157px;transition:transform .2s ease;position:relative}
+.tree-present:nth-child(2){--wrap:#93a48a;--ribbon:#f3e7c6;--box-height:88px}
+.tree-present:nth-child(3){--wrap:#c7aa70;--ribbon:#5c755c;--box-height:68px}
+.tree-present:nth-child(4){--wrap:#496e57;--ribbon:#d4bc83;--box-height:86px}
+.tree-present:nth-child(5){--wrap:#c7bda1;--ribbon:#a15e4e;--box-height:72px}
+.tree-present:nth-child(6){--wrap:#b77b69;--ribbon:#e9d6a8;--box-height:80px}
+.present-box{display:block;position:relative;width:95px;max-width:90%;height:var(--box-height);border-radius:3px;background:var(--wrap);box-shadow:inset -9px 0 #00000009,0 9px 13px -10px #354c2c66;margin-bottom:15px}
+.present-box:before{content:'';position:absolute;top:0;bottom:0;left:43%;width:14%;background:var(--ribbon);z-index:1}
+.present-box:after{content:'';position:absolute;top:17px;left:0;right:0;height:12px;background:var(--ribbon);opacity:.94}
+.present-bow{position:absolute;width:100%;left:0;right:0;top:-7px;height:12px;background:var(--wrap);filter:brightness(1.06);border-radius:2px;box-shadow:0 2px 2px #0000000d;z-index:2}
+.present-bow:before,.present-bow:after{content:'';position:absolute;bottom:10px;width:21px;height:13px;border:4px solid var(--ribbon)}
+.present-bow:before{right:49%;border-radius:65% 75% 0 65%;transform:rotate(8deg)}
+.present-bow:after{left:49%;border-radius:75% 65% 65% 0;transform:rotate(-8deg)}
+.present-tag{display:block;max-width:100%;padding:7px 8px 5px;background:#fffdf8;border:1px solid #e5e1d1;border-radius:2px;min-height:47px;position:relative;box-shadow:0 3px 7px #38472a04}
+.present-name{display:block;font:normal 15px/1.3 Georgia,serif;overflow-wrap:anywhere}
+.present-tag small{display:block;font-size:8px;color:#90917c;letter-spacing:.4px;margin-top:5px}
+.tree-present:hover:not(:disabled){transform:translateY(-5px)}
+.tree-present:focus-visible{outline:2px solid #aa8d51;outline-offset:5px;border-radius:5px}
+.tree-secret{font:italic 13px/1.6 Georgia,serif;color:#96967e;margin:27px 0 22px}
+.signed-in #wish-signout{display:block;margin:24px auto 0;font-size:10px;color:#949681}
+.signed-in footer{border-top:1px solid #e0e2d2;margin-top:28px;max-width:1058px;font-size:9px}
+#wish-list-panel{max-width:720px;margin:0 auto;padding:3px 0 10px}
+.back-to-tree{background:transparent;border:0;padding:10px 0;color:#7d816b;font-size:12px;text-underline-offset:4px}
+.back-to-tree:hover{text-decoration:underline}
+#list-title{font:normal 38px/1.2 Georgia,serif;color:#254b3a;letter-spacing:-1px;margin:20px 0}
+#list-title:focus{outline:none}
+.signed-in #wish-message{max-width:720px;margin:20px auto}
+@media(max-width:800px){.tree-presents{gap:10px}.present-name{font-size:13px}.present-box{width:82px}.present-tag{padding:7px 5px}.present-tag small{font-size:7px}.tree-scene{height:330px}.christmas-tree{height:330px;width:315px}}
+@media(max-width:620px){.signed-in header{padding-bottom:16px}.signed-in main{padding:0 22px;max-width:500px;margin-top:0}.signed-in .wish-toolbar{margin-bottom:25px;padding-bottom:5px}.tree-eyebrow{font-size:8px;letter-spacing:1.9px}#tree-title{font-size:35px;letter-spacing:-1.3px;max-width:340px;margin:15px auto 13px}#tree-title em{display:block}.tree-intro{font-size:11px;max-width:250px;margin:auto}.tree-scene{height:300px;margin-top:0}.christmas-tree{height:300px;width:285px}.spark-left{left:5%}.spark-right{right:7%}.present-instruction{font-size:10px;margin:3px 0 28px;letter-spacing:0}.tree-presents{grid-template-columns:repeat(3,minmax(0,1fr));gap:26px 9px;max-width:370px}.tree-present{--box-height:67px!important;min-height:130px;padding:0 4px}.present-box{width:83px;margin-bottom:11px}.present-name{font-size:14px}.present-tag small{font-size:8px}.present-tag{padding:7px 8px;min-height:48px}.tree-secret{font-size:12px;margin-top:25px}#list-title{font-size:33px}.signed-in footer{margin-right:22px;margin-left:22px;padding:20px 0;max-width:none}}
+@media(prefers-reduced-motion:reduce){.tree-present{transition:none}.tree-present:hover:not(:disabled){transform:none}}
+@media(min-width:801px) and (max-height:850px){.signed-in header{padding-top:18px;padding-bottom:16px}.signed-in .wish-toolbar{margin-bottom:17px}#tree-home{padding-top:0}.tree-eyebrow{font-size:8px}#tree-title{font-size:42px;margin:10px 0 8px}.tree-intro{font-size:11px}.tree-scene,.christmas-tree{height:255px}.christmas-tree{width:250px}.present-instruction{margin:0 0 25px}.tree-present{--box-height:64px!important;min-height:134px}.present-box{width:86px;margin-bottom:11px}.tree-secret{margin:16px 0 10px}.signed-in #wish-signout{margin-top:15px}.signed-in footer{margin-top:18px;padding-top:15px;padding-bottom:17px}}

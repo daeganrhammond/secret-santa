@@ -4,3 +4,4 @@ node_modules/
 *.sqlite*
 *.log
 preview*.png
+preview*.jpg

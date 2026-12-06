@@ -5,7 +5,7 @@
   <meta name="theme-color" content="#173d30">
   <meta name="description" content="Six secret Santas. Two little surprises each. A festive gift exchange with a little extra magic.">
   <title>Secret Santa · A little extra magic</title>
-  <link rel="stylesheet" href="./style.css"><script src="./config.js" defer></script><script src="./app.js" defer></script><script src="./wishes.js" defer></script>
+  <link rel="stylesheet" href="./style.css"><link rel="stylesheet" href="./tree-home.css"><script src="./config.js" defer></script><script src="./app.js" defer></script><script src="./wishes.js" defer></script>
 </head>
 <body>
   <div class="snow" aria-hidden="true">✦ <span>✧</span> · <span>✦</span> · <span>✧</span> ✦</div>
@@ -37,9 +37,15 @@
       <h2 id="wish-title">Make a wish.</h2><p class="card-description">Leave a few gift ideas, or find a little something for someone else. Claimed gifts stay a surprise for the list’s owner.</p>
       <div id="wish-access"><p class="note-box">Already joined? Use the same browser you signed up with, or email yourself a private sign-in link below.</p><form id="access-form"><label for="access-email">Your signup email</label><input id="access-email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required><button class="primary" type="submit">Email my sign-in link <span>↗</span></button></form></div>
       <div id="wish-workspace" hidden><div class="wish-toolbar"><p id="wish-identity"></p><button class="text-button" id="wish-refresh" type="button">Refresh lists</button></div>
-        <label for="wish-person">Whose list?</label><select id="wish-person"></select><p id="wish-guidance" class="note-box"></p>
+        <section id="tree-home" aria-labelledby="tree-title">
+          <div class="tree-eyebrow">SIX SANTAS · A LITTLE CHRISTMAS MAGIC</div><h1 id="tree-title">Under the <em>Christmas tree.</em></h1><p class="tree-intro">A little wish. A thoughtful gift. A secret worth keeping.</p>
+          <div class="tree-scene"><span class="tree-spark spark-left" aria-hidden="true">✧</span><img src="./tree.svg" class="christmas-tree" alt="" width="400" height="420"><span class="tree-spark spark-right" aria-hidden="true">✦</span><div class="tree-floor" aria-hidden="true"></div></div>
+          <p class="present-instruction">Choose a present to open a wish list</p><div id="tree-presents" class="tree-presents" aria-label="Participant wish lists"></div>
+          <p class="tree-secret">Your own gifts stay a surprise. Just as they should.</p>
+        </section>
+        <section id="wish-list-panel" hidden aria-labelledby="list-title"><button id="back-to-tree" type="button" class="back-to-tree">← Back to the tree</button><h2 id="list-title" tabindex="-1"></h2><p id="wish-guidance" class="note-box"></p>
         <form id="wish-form" hidden><h3>Add something you’d love</h3><label for="wish-item-title">Item title</label><input id="wish-item-title" maxlength="120" placeholder="A book, a cozy sweater, a little adventure…" required><label for="wish-description">Description <span class="optional">optional</span></label><textarea id="wish-description" maxlength="1000" rows="3" placeholder="Size, color, or a few helpful details"></textarea><label for="wish-link">Link <span class="optional">optional</span></label><input id="wish-link" type="url" maxlength="1000" placeholder="https://…"><button class="primary" type="submit">Add to my wish list <span>＋</span></button></form>
-        <div id="wish-items"></div><button class="text-button" id="wish-signout" type="button">Sign out of my wish lists</button>
+        <div id="wish-items"></div></section><button class="text-button" id="wish-signout" type="button">Sign out of my wish lists</button>
       </div><p id="wish-message" role="status" aria-live="polite" hidden></p>
     </section>
     <p id="message" role="status" aria-live="polite" hidden></p>
