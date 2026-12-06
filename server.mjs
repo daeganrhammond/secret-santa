@@ -190,7 +190,7 @@ export function createApp(config = {}) {
           return reply(200, organizerState());
         }
       }
-      const assets = { '/': ['index.html','text/html'], '/organizer': ['index.html','text/html'], '/app.js': ['app.js','text/javascript'], '/wishes.js': ['wishes.js','text/javascript'], '/config.js': ['config.js','text/javascript'], '/style.css': ['style.css','text/css'], '/tree-home.css':['tree-home.css','text/css'], '/tree.svg':['tree.svg','image/svg+xml'] };
+      const assets = { '/': ['index.html','text/html'], '/organizer': ['index.html','text/html'], '/app.js': ['app.js','text/javascript'], '/wishes.js': ['wishes.js','text/javascript'], '/config.js': ['config.js','text/javascript'], '/style.css': ['style.css','text/css'], '/tree-home.css':['tree-home.css','text/css'], '/tree.svg':['tree.svg','image/svg+xml'], '/room-decor.svg':['room-decor.svg','image/svg+xml'] };
       if (req.method === 'GET' && assets[path]) {
         const [file, type] = assets[path];
         res.writeHead(200, { 'Content-Type': `${type}; charset=utf-8`, 'Cache-Control': 'no-cache' });
