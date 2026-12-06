@@ -5,7 +5,7 @@
   <meta name="theme-color" content="#173d30">
   <meta name="description" content="Six secret Santas. Two little surprises each. A festive gift exchange with a little extra magic.">
   <title>Secret Santa · A little extra magic</title>
-  <link rel="stylesheet" href="./style.css"><script src="./config.js" defer></script><script src="./app.js" defer></script>
+  <link rel="stylesheet" href="./style.css"><script src="./config.js" defer></script><script src="./app.js" defer></script><script src="./wishes.js" defer></script>
 </head>
 <body>
   <div class="snow" aria-hidden="true">✦ <span>✧</span> · <span>✦</span> · <span>✧</span> ✦</div>
@@ -31,6 +31,16 @@
     </section>
     <section class="card organizer-card" id="organizer-card" hidden aria-labelledby="organizer-title"><div class="card-top"><span class="tiny-star">✦</span><span>BEHIND THE MAGIC</span></div><h2 id="organizer-title">Santa’s workshop.</h2><div id="login-view"><p class="card-description">The organizer has the keys to the stocking.</p><form id="login-form"><label for="password">Organizer password</label><input type="password" id="password" autocomplete="current-password" required><button class="primary" type="submit">Open the workshop <span>↗</span></button></form></div>
       <div id="admin-view" hidden><p class="card-description" id="admin-description">Gather all six people, then make a little magic.</p><div id="people-list"></div><div class="note-box" id="email-warning" hidden>Email sending needs to be connected before you can draw. You can collect signups in the meantime.</div><button id="draw-button" class="stocking-button" disabled><svg viewBox="0 0 170 190" aria-hidden="true"><path d="M68 37h66v73c0 24-13 37-34 49L62 179c-19 10-43 3-48-15-5-16 4-27 22-38l32-20Z" fill="currentColor"/><path d="M61 24q0-8 8-8h64q8 0 8 8v31H61Z" fill="#f5efdf"/><path d="m69 68 12 12 12-12 12 12 12-12 12 12" fill="none" stroke="#f5efdf" stroke-width="4"/><path d="M18 142q22-4 34 22M111 129q-11-13-11-31h34" fill="none" stroke="#e79b89" stroke-width="12"/><path d="m100 89 3 8 8 1-6 6 1 9-6-4-7 4 2-9-6-6 8-1Z" fill="#f0cf81"/></svg><span id="draw-label">Draw & email the names</span><small id="draw-hint">Waiting for all six Santas</small></button><button class="secondary" id="retry-button" hidden>Retry failed emails</button><p class="field-note" id="delivery-note" hidden>“Sent” means accepted by the email provider. If a send needs review, check the provider’s records before resending.</p><div class="admin-actions"><button class="text-button" id="refresh-button">Refresh list</button><button class="text-button" id="logout-button">Sign out</button></div></div>
+    </section>
+    <section class="card wish-card" id="wish-card" aria-labelledby="wish-title" hidden>
+      <div class="card-top"><span class="tiny-star">✦</span><span>A FEW LITTLE HINTS</span></div>
+      <h2 id="wish-title">Make a wish.</h2><p class="card-description">Leave a few gift ideas, or find a little something for someone else. Claimed gifts stay a surprise for the list’s owner.</p>
+      <div id="wish-access"><p class="note-box">Already joined? Use the same browser you signed up with, or email yourself a private sign-in link below.</p><form id="access-form"><label for="access-email">Your signup email</label><input id="access-email" type="email" autocomplete="email" placeholder="you@example.com" maxlength="254" required><button class="primary" type="submit">Email my sign-in link <span>↗</span></button></form></div>
+      <div id="wish-workspace" hidden><div class="wish-toolbar"><p id="wish-identity"></p><button class="text-button" id="wish-refresh" type="button">Refresh lists</button></div>
+        <label for="wish-person">Whose list?</label><select id="wish-person"></select><p id="wish-guidance" class="note-box"></p>
+        <form id="wish-form" hidden><h3>Add something you’d love</h3><label for="wish-item-title">Item title</label><input id="wish-item-title" maxlength="120" placeholder="A book, a cozy sweater, a little adventure…" required><label for="wish-description">Description <span class="optional">optional</span></label><textarea id="wish-description" maxlength="1000" rows="3" placeholder="Size, color, or a few helpful details"></textarea><label for="wish-link">Link <span class="optional">optional</span></label><input id="wish-link" type="url" maxlength="1000" placeholder="https://…"><button class="primary" type="submit">Add to my wish list <span>＋</span></button></form>
+        <div id="wish-items"></div><button class="text-button" id="wish-signout" type="button">Sign out of my wish lists</button>
+      </div><p id="wish-message" role="status" aria-live="polite" hidden></p>
     </section>
     <p id="message" role="status" aria-live="polite" hidden></p>
   </main>

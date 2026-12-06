@@ -43,6 +43,7 @@ async function refreshPublic() {
       if (!current.joined) { joined=null; try { localStorage.removeItem('santa-joined'); } catch {} }
     }
     const { count, drawn } = await api('/status');
+    window.dispatchEvent(new Event('santa-identity'));
     $('count').textContent = `${count} / 6`;
     $('progress-text').textContent = drawn ? 'The names have been drawn' : count === 6 ? 'All six Santas are here!' : 'A little more magic on the way';
     [...$('slots').children].forEach((slot, i) => slot.classList.toggle('filled',i < count));

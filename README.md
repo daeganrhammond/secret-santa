@@ -26,6 +26,14 @@ A festive six-person gift exchange. Each person gives to two different people, n
 
 The cross-origin Google endpoint and the real Google authorization/sending flow must be tested after deployment. Local mocked tests cannot establish that a Google account’s policies permit public web-app deployment or that a message arrived in a recipient’s inbox.
 
+## Wish lists
+
+Participants can add up to 20 wishes, each with a title, optional description, and optional http/https link. Open the app in the browser used to join, or request a private sign-in link using the original signup email. Email sign-in links expire after 15 minutes and work once; signing in this way replaces the previous browser credential.
+
+Choose **My wish list** to add or remove ideas. Choose another participant’s name to shop their list and check items off. A checked item is reserved by one shopper; only that shopper can release it. Owners never receive claim status, buyer identity, or claim timestamps in API responses, including mutation responses. Their list looks identical before and after another participant claims an item.
+
+Wish lists are stored in separate Script Properties records, preserving the existing six-person signup and saved draw. Adding wishes does not rerun the draw or send assignment emails. The existing Google mail permission also supports participant-requested sign-in emails. For local development, wishlist permissions reuse the production backend code with SQLite-backed properties; recovery emails use the live Google backend only.
+
 ## Running a draw
 
 Share the main page privately with the six participants. Each enters a distinct name and email address. As organizer, sign in, check all six entries, and remove/re-enroll any incorrect entries before drawing. Once all six have joined, press the stocking and confirm sending. The saved draw cannot be rerun or edited from the app.

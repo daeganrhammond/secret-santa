@@ -5,6 +5,8 @@ import { mkdirSync, readFileSync } from 'node:fs';
 import { fileURLToPath } from 'node:url';
 import { resolve, dirname } from 'node:path';
 import { drawRecipients } from './draw.mjs';
+import vm from 'node:vm';
+import { randomUUID } from 'node:crypto';
 
 const root = dirname(fileURLToPath(import.meta.url));
 const hash = value => createHash('sha256').update(value).digest('hex');
@@ -25,7 +27,18 @@ export function createApp(config = {}) {
     CREATE TABLE IF NOT EXISTS draw (id INTEGER PRIMARY KEY CHECK(id=1), assignments TEXT NOT NULL, created_at TEXT NOT NULL);
     CREATE TABLE IF NOT EXISTS deliveries (participant_id TEXT PRIMARY KEY REFERENCES participants(id), status TEXT NOT NULL, attempted_at TEXT, provider_id TEXT);
     CREATE TABLE IF NOT EXISTS sessions (token_hash TEXT PRIMARY KEY, expires_at INTEGER NOT NULL);
-    CREATE TABLE IF NOT EXISTS limits (key TEXT PRIMARY KEY, count INTEGER NOT NULL, resets_at INTEGER NOT NULL);`);
+    CREATE TABLE IF NOT EXISTS limits (key TEXT PRIMARY KEY, count INTEGER NOT NULL, resets_at INTEGER NOT NULL);
+    CREATE TABLE IF NOT EXISTS wish_properties (key TEXT PRIMARY KEY, value TEXT NOT NULL);`);
+  // Reuse the production wish-list permission rules in the local adapter.
+  const wishStore={
+    getProperty:key=>db.prepare('SELECT value FROM wish_properties WHERE key=?').get(key)?.value,
+    setProperty:(key,value)=>db.prepare('INSERT INTO wish_properties VALUES (?,?) ON CONFLICT(key) DO UPDATE SET value=excluded.value').run(key,value),
+    deleteProperty:key=>db.prepare('DELETE FROM wish_properties WHERE key=?').run(key),
+    getProperties:()=>Object.fromEntries(db.prepare('SELECT key,value FROM wish_properties').all().map(r=>[r.key,r.value]))
+  };
+  const wishContext=vm.createContext({PropertiesService:{getScriptProperties:()=>wishStore},
+    Utilities:{getUuid:randomUUID,DigestAlgorithm:{SHA_256:'sha256'},Charset:{UTF_8:'utf8'},computeDigest:(_,value)=>[...createHash('sha256').update(String(value)).digest()]}});
+  vm.runInContext(readFileSync(resolve(root,'google-apps-script/Code.js'),'utf8'),wishContext);
   // A process exit during a send leaves an uncertain outcome; never silently resend.
   db.prepare("UPDATE deliveries SET status='review' WHERE status='sending'").run();
   const ready = () => Boolean(config.sendEmail || (process.env.RESEND_API_KEY && process.env.EMAIL_FROM));
@@ -104,6 +117,11 @@ export function createApp(config = {}) {
         if (!req.headers['content-type']?.startsWith('application/json')) throw new HttpError(415, 'JSON is required.');
       }
       if (req.method === 'GET' && path === '/api/status') return reply(200, { count: participants().length, drawn: Boolean(getDraw()) });
+      if (req.method === 'POST' && path.startsWith('/api/wishes/')) {
+        const data=await body(req);
+        return reply(200,wishContext.santaWishes_({...data,action:path.slice('/api/'.length)}, {people:db.prepare('SELECT id,name,email,receipt FROM participants ORDER BY rowid').all()}));
+      }
+      if (req.method === 'POST' && (path === '/api/access/request' || path === '/api/access/finish')) throw new HttpError(503,'Email sign-in is available on the live Gmail app. For local testing, use the browser you joined with.');
       if (req.method === 'POST' && path === '/api/receipt') {
         const data = await body(req);
         const person = typeof data.receipt === 'string' ? db.prepare('SELECT name FROM participants WHERE receipt=?').get(hash(data.receipt)) : null;
@@ -172,7 +190,7 @@ export function createApp(config = {}) {
           return reply(200, organizerState());
         }
       }
-      const assets = { '/': ['index.html','text/html'], '/organizer': ['index.html','text/html'], '/app.js': ['app.js','text/javascript'], '/config.js': ['config.js','text/javascript'], '/style.css': ['style.css','text/css'] };
+      const assets = { '/': ['index.html','text/html'], '/organizer': ['index.html','text/html'], '/app.js': ['app.js','text/javascript'], '/wishes.js': ['wishes.js','text/javascript'], '/config.js': ['config.js','text/javascript'], '/style.css': ['style.css','text/css'] };
       if (req.method === 'GET' && assets[path]) {
         const [file, type] = assets[path];
         res.writeHead(200, { 'Content-Type': `${type}; charset=utf-8`, 'Cache-Control': 'no-cache' });
